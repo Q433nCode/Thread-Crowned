@@ -4,9 +4,9 @@ const path=location.pathname.replace(/\/$/,'')||'/'; const page=path.split('/').
 const nav=[['Home','/'],['Crochet shop','/services'],['Braiding','/gallery'],['Our story','/about'],['Contact & book','/contact']];
 const demoData={
  services:[
-  {icon:'✳',title:'Made-to-order crochet',description:'Handmade tops, bags and accessories, crafted in your chosen colours and size.',link:'/services#order',action:'Start a custom order'},
-  {icon:'♧',title:'Ready-to-wear pieces',description:'One-of-a-kind crochet pieces, made slowly and ready for a new home.',link:'/services#order',action:'Ask about availability'},
-  {icon:'♡',title:'Braiding appointments',description:'Protective styles with a comfortable, careful finish. Tell us the look you have in mind.',link:'/contact',action:'Request a braid booking'}
+  {icon:'✳',title:'Made-to-order crochet',description:'Handmade tops, bags and accessories, crafted in your chosen colours and size.',link:'/order-crochet',action:'Start a custom order'},
+  {icon:'♧',title:'Ready-to-wear pieces',description:'One-of-a-kind crochet pieces, made slowly and ready for a new home.',link:'/order-crochet',action:'Ask about availability'},
+  {icon:'♡',title:'Braiding appointments',description:'Protective styles with a comfortable, careful finish. Tell us the look you have in mind.',link:'/book-braiding',action:'Request a braid booking'}
  ],
  gallery:[
   {image:photos.soft,title:'Soft stitches',description:'Made slowly, worn often.',tag:'Crochet'},
@@ -29,53 +29,487 @@ const demoData={
   {step:'03',title:'Enjoy your finish',description:'Once confirmed, your piece is made or your appointment is prepared with care.'}
  ],
  contact:[
-  {label:'Crochet orders',value:'Custom pieces and ready-made availability',link:'/services#order'},
-  {label:'Braiding requests',value:'Choose a style and preferred appointment date',link:'/contact'},
-  {label:'Questions',value:'Ask about sizing, colours, timing or styling',link:'/contact'}
+  {label:'Crochet orders',value:'Custom pieces and ready-made availability',link:'/order-crochet'},
+  {label:'Braiding requests',value:'Choose a style and preferred appointment date',link:'/book-braiding'},
+  {label:'Questions',value:'Ask about sizing, colours, timing or styling',link:'/get-in-touch'}
  ]
 };
-function header(){return `<header class="header wrap"><a class="brand" href="/">thread<span>&</span>crown</a><button class="menu-toggle" aria-label="Open menu">☰</button><nav>${nav.map(([n,u])=>`<a class="${path===u?'active':''}" href="${u}">${n}</a>`).join('')}</nav><div class="header-actions"><button class="account-trigger" data-account>My account</button><a class="button small" href="/contact">Book braiding <span>↗</span></a></div></header>`}
+function header(){return `<header class="header wrap"><a class="brand" href="/">thread<span>&</span>crown</a><button class="menu-toggle" aria-label="Open menu">☰</button><nav>${nav.map(([n,u])=>`<a class="${path===u?'active':''}" href="${u}">${n}</a>`).join('')}</nav><div class="header-actions"><button class="account-trigger" data-account>My account</button><a class="button small" href="/book-braiding">Book braiding <span>↗</span></a></div></header>`}
 function footer(){return `<footer class="footer wrap"><a class="brand" href="/">thread<span>&</span>crown</a><span>Handmade details, made to feel like you.</span><div>${nav.slice(1).map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div><small>© 2026 Thread & Crown · Made with care.</small></footer>`}
 const serviceCards=demoData.services.map(service=>`<article class="service-card"><span class="icon">${service.icon}</span><h3>${service.title}</h3><p>${service.description}</p><a href="${service.link}">${service.action} <i>↗</i></a></article>`).join('');
 const inspo=demoData.gallery.slice(0,4).map(item=>`<article><img src="${item.image}" alt="${item.title}"><h3>${item.title}</h3><p>${item.description}</p></article>`).join('');
-function home(){return `${header()}<main><section class="hero wrap"><div class="hero-copy"><p class="eyebrow">Made by hand, made for you</p><h1>Lovely loops.<br>Beautiful braids.<br><em>Your kind of style.</em></h1><p class="intro">A little colour, a lot of care, and pieces made to feel like you. Explore handmade crochet or find your next braiding appointment.</p><div class="actions"><a class="button" href="/services#order">Order crochet <span>↗</span></a><a class="text-link" href="/contact">Book braiding →</a></div><p class="tiny">♡ Thoughtful work, one detail at a time.</p></div><div class="hero-image"><img src="${photos.hero}" alt="Warm crochet and braid inspired artwork"><span class="image-note">Made with<br><em>care in every detail</em></span></div></section><div class="ribbon"><div>MADE BY HAND <b>✦</b> YOUR STYLE, YOUR WAY <b>✦</b> A LITTLE CARE IN EVERY DETAIL <b>✦</b> MADE BY HAND</div></div><section class="section wrap"><div class="section-head"><div><p class="eyebrow">Find your kind of lovely</p><h2>Made for your <em>everyday.</em></h2></div><p class="side-note">Choose a handmade piece<br>or a fresh style for your hair.</p></div><div class="services-grid">${serviceCards}</div></section><section class="section wrap work-preview"><div class="section-head"><div><p class="eyebrow">Slow made, full of feeling</p><h2>Little details. <em>Big personality.</em></h2></div><a class="text-link" href="/gallery">Explore braiding styles →</a></div><div class="feature-grid"><img src="${photos.hero}" alt="Handmade crochet inspired design"><img src="${photos.detail}" alt="Close view of crochet inspired design"><img src="${photos.pink}" alt="Soft colour and texture"></div><div class="caption-row"><p><b>Made to be yours</b><br>Choose colours, fit and little details.</p><p><b>Comfort comes first</b><br>A thoughtful, relaxed appointment.</p></div></section><section class="section wrap"><div class="section-head"><div><p class="eyebrow">A little inspiration</p><h2>Made with <em>intention.</em></h2></div><a class="text-link" href="/services">See the crochet collection →</a></div><div class="inspo-grid">${inspo}</div></section><section class="testimonials"><div class="wrap"><p class="eyebrow">Made with care, remembered</p><h2>Come for the style.<br><em>Stay for the feeling.</em></h2><div class="quote-grid"><blockquote>“The finish was so neat and I felt comfortable the whole time.”<b>— Happy client</b></blockquote><blockquote>“My crochet piece came out exactly how I imagined it.”<b>— Crochet customer</b></blockquote><blockquote>“Such a warm welcome, and so much care in the details.”<b>— Studio guest</b></blockquote></div></div></section><section class="section wrap visit-row"><div><p class="eyebrow">Let’s make something lovely</p><h2>Your next look<br>starts <em>here.</em></h2><p>Tell us what you have in mind.<br>We’ll help with the next step.</p><a class="button outline" href="/contact">Get in touch ↗</a></div><div class="hours"><h3>✿ &nbsp; Ways to order</h3><p><span>Handmade crochet</span><span>Custom or ready-made</span></p><p><span>Braiding</span><span>By appointment</span></p><p><span>Questions</span><span>We’re happy to help</span></p></div></section><section class="cta"><p class="eyebrow">A little something made for you</p><h2>Ready to make it <em>yours?</em></h2><p>Place a crochet order or request a braiding appointment.</p><a class="button light" href="/contact">Let’s get started ↗</a></section></main>${footer()}`}
-function pageHero(kicker,title,copy,image){return `${header()}<main><section class="inner-hero wrap"><div><p class="eyebrow">${kicker}</p><h1>${title}</h1><p class="intro">${copy}</p></div><img src="${image}" alt="Thread & Crown handmade work"></section>`}
-function services(){
- return `${pageHero('Handmade, with your details','Crochet made for <em>you.</em>','Choose a ready-made piece or tell us about the custom item you would love.',photos.hero)}
- <section class="section wrap">
-  <div class="section-head"><div><p class="eyebrow">Crochet services</p><h2>Made for the way <em>you live.</em></h2></div><p class="side-note">Choose a piece, share the details,<br>and we’ll make it personal.</p></div>
-  <div class="services-grid services-grid-two">${demoData.services.slice(0,2).map(service=>`<article class="service-card"><span class="icon">${service.icon}</span><h3>${service.title}</h3><p>${service.description}</p><a href="${service.link}">${service.action} <i>↗</i></a></article>`).join('')}</div>
-   <div class="process-grid">${demoData.process.map(item=>`<article><span>${item.step}</span><h3>${item.title}</h3><p>${item.description}</p></article>`).join('')}</div>
-   <div class="section-head"><div><p class="eyebrow">Made by hand</p><h2>More crochet <em>inspiration.</em></h2></div></div>
-   <div class="gallery-grid crochet-gallery">${demoData.gallery.filter(item=>['Crochet','Custom colour','Texture','Accessory'].includes(item.tag)).map(item=>`<article><img src="${item.image}" alt="${item.title}"><span class="gallery-tag">${item.tag}</span><h3>${item.title}</h3><p>${item.description}</p></article>`).join('')}</div>
-  <div class="price-note"><h2>Have a piece in mind?</h2><p>Share the item, size, colours and any details. We’ll reply to confirm availability, pricing and timing before your order is accepted.</p><a class="button" href="#order">Start an order ↗</a></div>
-  <form class="contact-form order-form" id="order-form"><h2 class="form-heading" id="order">Place a crochet order</h2><label>What would you like?<select required name="product"><option value="">Choose an item</option><option>Custom crochet top</option><option>Custom crochet bag</option><option>Custom crochet accessory</option><option>Ready-made piece</option><option>Other crochet item</option></select></label><div class="field-row"><label>Size or measurements<input name="size" maxlength="120" placeholder="e.g. medium or your measurements"></label><label>Quantity<input required type="number" name="quantity" min="1" max="10" value="1"></label></div><label>Colour or style<input name="colour" maxlength="120" placeholder="Your preferred colours or inspiration"></label><label>Phone number<input required type="tel" name="phone" placeholder="Your best contact number"></label><label>Order details<textarea name="notes" rows="4" maxlength="1200" placeholder="Tell us what you have in mind"></textarea></label><button class="button" type="submit">Send order request ↗</button><p class="form-msg" aria-live="polite"></p><p class="tiny">We’ll confirm the price and timeframe with you before making the piece.</p></form>
- </section><section class="section wrap account-bookings" id="my-orders" hidden></section></main>${footer()}`;
+function home() {
+  return `${header()}
+    <main>
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Made by hand, made for you</p>
+          <h1>Lovely loops.<br>Beautiful braids.<br><em>Your kind of style.</em></h1>
+          <p class="intro">A little colour, a lot of care, and pieces made to feel like you. Explore handmade crochet or find your next braiding appointment.</p>
+          <div class="actions">
+            <a class="button" href="/order-crochet">Order crochet <span>↗</span></a>
+            <a class="text-link" href="/book-braiding">Book braiding →</a>
+          </div>
+          <p class="tiny">♡ Thoughtful work, one detail at a time.</p>
+        </div>
+        <div class="hero-image">
+          <img src="${photos.hero}" alt="Warm crochet and braid inspired artwork">
+          <span class="image-note">Made with<br><em>care in every detail</em></span>
+        </div>
+      </section>
+      <div class="ribbon">
+        <div>MADE BY HAND <b>✦</b> YOUR STYLE, YOUR WAY <b>✦</b> A LITTLE CARE IN EVERY DETAIL <b>✦</b> MADE BY HAND</div>
+      </div>
+      <section class="section wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Find your kind of lovely</p>
+            <h2>Made for your <em>everyday.</em></h2>
+          </div>
+          <p class="side-note">Choose a handmade piece<br>or a fresh style for your hair.</p>
+        </div>
+        <div class="services-grid">${serviceCards}</div>
+      </section>
+      <section class="section wrap work-preview">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Slow made, full of feeling</p>
+            <h2>Little details. <em>Big personality.</em></h2>
+          </div>
+          <a class="text-link" href="/gallery">Explore braiding styles →</a>
+        </div>
+        <div class="feature-grid">
+          <img src="${photos.hero}" alt="Handmade crochet inspired design">
+          <img src="${photos.detail}" alt="Close view of crochet inspired design">
+          <img src="${photos.pink}" alt="Soft colour and texture">
+        </div>
+        <div class="caption-row">
+          <p><b>Made to be yours</b><br>Choose colours, fit and little details.</p>
+          <p><b>Comfort comes first</b><br>A thoughtful, relaxed appointment.</p>
+        </div>
+      </section>
+      <section class="section wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">A little inspiration</p>
+            <h2>Made with <em>intention.</em></h2>
+          </div>
+          <a class="text-link" href="/crochet-collection">See the crochet collection →</a>
+        </div>
+        <div class="inspo-grid">${inspo}</div>
+      </section>
+      <section class="testimonials">
+        <div class="wrap">
+          <p class="eyebrow">Made with care, remembered</p>
+          <h2>Come for the style.<br><em>Stay for the feeling.</em></h2>
+          <div class="quote-grid">
+            <blockquote>“The finish was so neat and I felt comfortable the whole time.”<b>— Happy client</b></blockquote>
+            <blockquote>“My crochet piece came out exactly how I imagined it.”<b>— Crochet customer</b></blockquote>
+            <blockquote>“Such a warm welcome, and so much care in the details.”<b>— Studio guest</b></blockquote>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap visit-row">
+        <div>
+          <p class="eyebrow">Let’s make something lovely</p>
+          <h2>Your next look<br>starts <em>here.</em></h2>
+          <p>Tell us what you have in mind.<br>We’ll help with the next step.</p>
+          <a class="button outline" href="/get-in-touch">Get in touch ↗</a>
+        </div>
+        <div class="hours">
+          <h3>✿ &nbsp; Ways to order</h3>
+          <p><span>Handmade crochet</span><span>Custom or ready-made</span></p>
+          <p><span>Braiding</span><span>By appointment</span></p>
+          <p><span>Questions</span><span>We’re happy to help</span></p>
+        </div>
+      </section>
+      <section class="cta">
+        <p class="eyebrow">A little something made for you</p>
+        <h2>Ready to make it <em>yours?</em></h2>
+        <p>Place a crochet order or request a braiding appointment.</p>
+        <a class="button light" href="/get-in-touch">Let’s get started ↗</a>
+      </section>
+    </main>
+    ${footer()}`;
 }
-function gallery(){
- return `${pageHero('Your hair, your way','Braiding styles for <em>you.</em>','Explore a few ideas, then request an appointment and tell us the style you have in mind.',photos.detail)}
- <section class="section wrap">
-  <div class="section-head"><div><p class="eyebrow">The inspiration gallery</p><h2>Find your next <em>look.</em></h2></div><p class="side-note">Save a style idea, then share it<br>when you request a booking.</p></div>
-   <div class="gallery-grid braid-gallery">${demoData.gallery.filter(item=>['Braids','Protective style','Classic','Twists'].includes(item.tag)).map(item=>`<article><img src="${item.image}" alt="${item.title}"><span class="gallery-tag">${item.tag}</span><h3>${item.title}</h3><p>${item.description}</p></article>`).join('')}</div>
-  <div class="price-note"><h2>Ready for a fresh style?</h2><p>Share your preferred braid style and a date that works. We’ll reply to confirm availability and appointment details.</p><a class="button" href="/contact">Request a braid booking ↗</a></div>
- </section></main>${footer()}`;
+
+function pageHero(kicker, title, copy, image) {
+  return `${header()}
+    <main>
+      <section class="inner-hero wrap">
+        <div>
+          <p class="eyebrow">${kicker}</p>
+          <h1>${title}</h1>
+          <p class="intro">${copy}</p>
+        </div>
+        <img src="${image}" alt="Thread & Crown handmade work">
+      </section>`;
 }
-function about(){
- return `${pageHero('A lovely place to land','Made by hand, <em>with heart.</em>','Thread & Crown brings crochet and braiding together in one warm, personal space.',photos.hands)}
- <section class="section wrap about-copy"><p class="eyebrow">The heart behind the work</p><h2>Personal style should feel like <em>you.</em></h2><p>We believe the best pieces carry a little of the person who wears them. Crochet is made slowly, with care in the fit, colour and finish. Braiding appointments are welcoming, considered and centred on your comfort.</p><p>Whether you have a clear idea or want help choosing, you can share what you have in mind and we’ll work through the details together.</p><a class="button" href="/services">Explore crochet ↗</a></section>
- <section class="section wrap values-grid">${demoData.values.map(item=>`<article><span>${item.number}</span><h3>${item.title}</h3><p>${item.description}</p></article>`).join('')}</section>
- <section class="section wrap about-quote"><p class="eyebrow">Our approach</p><h2>“The details are not extra.<br><em>They are the whole point.”</em></h2><p>From the first colour choice to the final finish, every part of the experience is designed to feel personal and considered.</p></section></main>${footer()}`;
+
+function crochetGallery() {
+  return `<div class="gallery-grid crochet-gallery">
+    ${demoData.gallery
+      .filter(item => ['Crochet', 'Custom colour', 'Texture', 'Accessory'].includes(item.tag))
+      .map(item => `
+        <article>
+          <img src="${item.image}" alt="${item.title}">
+          <span class="gallery-tag">${item.tag}</span>
+          <h3>${item.title}</h3>
+          <p>${item.description}</p>
+        </article>
+      `).join('')}
+  </div>`;
 }
-function contact(){
- return `${pageHero('We’d love to hear from you','Let’s make a little <em>time for you.</em>','Sign in to send a braiding appointment request and keep track of your requests.',photos.pink)}
- <section class="section wrap contact-layout">
-  <div><p class="eyebrow">Find your happy place</p><h2>Tell us what you <em>have in mind.</em></h2><p>Choose a braid style and a date that suits you. We’ll reply to confirm your appointment details.</p><p><a class="text-link" href="/services#order">Looking for crochet? Place an order ↗</a></p><div class="hours"><h3>✿ &nbsp; Booking notes</h3><p><span>Appointment</span><span>Request required</span></p><p><span>Style</span><span>Tell us your idea</span></p><p><span>Confirmation</span><span>We’ll contact you</span></p></div></div>
-  <form class="contact-form" id="booking-form"><h2 class="form-heading">Request a braiding appointment</h2><label>Braiding style<select required name="service"><option value="">Choose a style</option><option>Knotless braids</option><option>Box braids</option><option>Cornrows</option><option>Twists</option><option>Other / not sure yet</option></select></label><div class="field-row"><label>Preferred date<input required type="date" name="booking_date"></label><label>Preferred time<input required type="time" name="booking_time"></label></div><label>Phone number<input required type="tel" name="phone" placeholder="Your best contact number"></label><label>Style details<textarea name="notes" rows="3" placeholder="Length, colour, inspiration or anything we should know"></textarea></label><button class="button" type="submit">Request this appointment ↗</button><p class="form-msg" aria-live="polite"></p><p class="tiny">Your request is not confirmed until we reply.</p></form>
- </section>
- <section class="section wrap contact-options">${demoData.contact.map(item=>`<article><p class="eyebrow">${item.label}</p><h3>${item.value}</h3><a class="text-link" href="${item.link}">Learn more →</a></article>`).join('')}</section>
- <section class="section wrap account-bookings" id="my-bookings" hidden></section></main>${footer()}`;
+
+function crochetOrderForm() {
+  return `<form class="contact-form order-form" id="order-form">
+    <h2 class="form-heading" id="order">Place a crochet order</h2>
+    <label>
+      What would you like?
+      <select required name="product">
+        <option value="">Choose an item</option>
+        <option>Custom crochet top</option>
+        <option>Custom crochet bag</option>
+        <option>Custom crochet accessory</option>
+        <option>Ready-made piece</option>
+        <option>Other crochet item</option>
+      </select>
+    </label>
+    <div class="field-row">
+      <label>
+        Size or measurements
+        <input name="size" maxlength="120" placeholder="e.g. medium or your measurements">
+      </label>
+      <label>
+        Quantity
+        <input required type="number" name="quantity" min="1" max="10" value="1">
+      </label>
+    </div>
+    <label>
+      Colour or style
+      <input name="colour" maxlength="120" placeholder="Your preferred colours or inspiration">
+    </label>
+    <label>
+      Phone number
+      <input required type="tel" name="phone" placeholder="Your best contact number">
+    </label>
+    <label>
+      Order details
+      <textarea name="notes" rows="4" maxlength="1200" placeholder="Tell us what you have in mind"></textarea>
+    </label>
+    <button class="button" type="submit">Send order request ↗</button>
+    <p class="form-msg" aria-live="polite"></p>
+    <p class="tiny">We’ll confirm the price and timeframe with you before making the piece.</p>
+  </form>`;
 }
-document.querySelector('#app').innerHTML=page==='services'?services():page==='gallery'?gallery():page==='about'?about():page==='contact'?contact():home();
+
+function braidBookingForm() {
+  return `<form class="contact-form" id="booking-form">
+    <h2 class="form-heading">Request a braiding appointment</h2>
+    <label>
+      Braiding style
+      <select required name="service">
+        <option value="">Choose a style</option>
+        <option>Knotless braids</option>
+        <option>Box braids</option>
+        <option>Cornrows</option>
+        <option>Twists</option>
+        <option>Other / not sure yet</option>
+      </select>
+    </label>
+    <div class="field-row">
+      <label>
+        Preferred date
+        <input required type="date" name="booking_date">
+      </label>
+      <label>
+        Preferred time
+        <input required type="time" name="booking_time">
+      </label>
+    </div>
+    <label>
+      Phone number
+      <input required type="tel" name="phone" placeholder="Your best contact number">
+    </label>
+    <label>
+      Style details
+      <textarea name="notes" rows="3" placeholder="Length, colour, inspiration or anything we should know"></textarea>
+    </label>
+    <button class="button" type="submit">Request this appointment ↗</button>
+    <p class="form-msg" aria-live="polite"></p>
+    <p class="tiny">Your request is not confirmed until we reply.</p>
+  </form>`;
+}
+
+function services() {
+  return `${pageHero(
+    'Handmade, with your details',
+    'Crochet made for <em>you.</em>',
+    'Choose a ready-made piece or tell us about the custom item you would love.',
+    photos.hero
+  )}
+      <section class="section wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Crochet services</p>
+            <h2>Made for the way <em>you live.</em></h2>
+          </div>
+          <p class="side-note">Choose a piece, share the details,<br>and we’ll make it personal.</p>
+        </div>
+        <div class="services-grid services-grid-two">
+          ${demoData.services.slice(0, 2).map(service => `
+            <article class="service-card">
+              <span class="icon">${service.icon}</span>
+              <h3>${service.title}</h3>
+              <p>${service.description}</p>
+              <a href="${service.link}">${service.action} <i>↗</i></a>
+            </article>
+          `).join('')}
+        </div>
+        <div class="process-grid">
+          ${demoData.process.map(item => `
+            <article>
+              <span>${item.step}</span>
+              <h3>${item.title}</h3>
+              <p>${item.description}</p>
+            </article>
+          `).join('')}
+        </div>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Made by hand</p>
+            <h2>More crochet <em>inspiration.</em></h2>
+          </div>
+        </div>
+        ${crochetGallery()}
+        <div class="price-note">
+          <h2>Have a piece in mind?</h2>
+          <p>Share the item, size, colours and any details. We’ll reply to confirm availability, pricing and timing before your order is accepted.</p>
+          <a class="button" href="/order-crochet">Start an order ↗</a>
+        </div>
+        ${crochetOrderForm()}
+      </section>
+      <section class="section wrap account-bookings" id="my-orders" hidden></section>
+    </main>
+    ${footer()}`;
+}
+
+function gallery() {
+  return `${pageHero(
+    'Your hair, your way',
+    'Braiding styles for <em>you.</em>',
+    'Explore a few ideas, then request an appointment and tell us the style you have in mind.',
+    photos.detail
+  )}
+      <section class="section wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The inspiration gallery</p>
+            <h2>Find your next <em>look.</em></h2>
+          </div>
+          <p class="side-note">Save a style idea, then share it<br>when you request a booking.</p>
+        </div>
+        <div class="gallery-grid braid-gallery">
+          ${demoData.gallery
+            .filter(item => ['Braids', 'Protective style', 'Classic', 'Twists'].includes(item.tag))
+            .map(item => `
+              <article>
+                <img src="${item.image}" alt="${item.title}">
+                <span class="gallery-tag">${item.tag}</span>
+                <h3>${item.title}</h3>
+                <p>${item.description}</p>
+              </article>
+            `).join('')}
+        </div>
+        <div class="price-note">
+          <h2>Ready for a fresh style?</h2>
+          <p>Share your preferred braid style and a date that works. We’ll reply to confirm availability and appointment details.</p>
+          <a class="button" href="/book-braiding">Request a braid booking ↗</a>
+        </div>
+      </section>
+    </main>
+    ${footer()}`;
+}
+
+function about() {
+  return `${pageHero(
+    'A lovely place to land',
+    'Made by hand, <em>with heart.</em>',
+    'Thread & Crown brings crochet and braiding together in one warm, personal space.',
+    photos.hands
+  )}
+      <section class="section wrap about-copy">
+        <p class="eyebrow">The heart behind the work</p>
+        <h2>Personal style should feel like <em>you.</em></h2>
+        <p>We believe the best pieces carry a little of the person who wears them. Crochet is made slowly, with care in the fit, colour and finish. Braiding appointments are welcoming, considered and centred on your comfort.</p>
+        <p>Whether you have a clear idea or want help choosing, you can share what you have in mind and we’ll work through the details together.</p>
+        <a class="button" href="/crochet-collection">Explore crochet ↗</a>
+      </section>
+      <section class="section wrap values-grid">
+        ${demoData.values.map(item => `
+          <article>
+            <span>${item.number}</span>
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+          </article>
+        `).join('')}
+      </section>
+      <section class="section wrap about-quote">
+        <p class="eyebrow">Our approach</p>
+        <h2>“The details are not extra.<br><em>They are the whole point.”</em></h2>
+        <p>From the first colour choice to the final finish, every part of the experience is designed to feel personal and considered.</p>
+      </section>
+    </main>
+    ${footer()}`;
+}
+
+function contact() {
+  return `${pageHero(
+    'We’d love to hear from you',
+    'Let’s make a little <em>time for you.</em>',
+    'Sign in to send a braiding appointment request and keep track of your requests.',
+    photos.pink
+  )}
+      <section class="section wrap contact-layout">
+        <div>
+          <p class="eyebrow">Find your happy place</p>
+          <h2>Tell us what you <em>have in mind.</em></h2>
+          <p>Choose a braid style and a date that suits you. We’ll reply to confirm your appointment details.</p>
+          <p><a class="text-link" href="/order-crochet">Looking for crochet? Place an order ↗</a></p>
+          <div class="hours">
+            <h3>✿ &nbsp; Booking notes</h3>
+            <p><span>Appointment</span><span>Request required</span></p>
+            <p><span>Style</span><span>Tell us your idea</span></p>
+            <p><span>Confirmation</span><span>We’ll contact you</span></p>
+          </div>
+        </div>
+        ${braidBookingForm()}
+      </section>
+      <section class="section wrap contact-options">
+        ${demoData.contact.map(item => `
+          <article>
+            <p class="eyebrow">${item.label}</p>
+            <h3>${item.value}</h3>
+            <a class="text-link" href="${item.link}">Learn more →</a>
+          </article>
+        `).join('')}
+      </section>
+      <section class="section wrap account-bookings" id="my-bookings" hidden></section>
+    </main>
+    ${footer()}`;
+}
+
+function orderCrochet() {
+  return `${pageHero(
+    'Handmade, with your details',
+    'Place a crochet <em>order.</em>',
+    'Tell us about the piece you have in mind. We’ll confirm availability, pricing and timing before accepting your order.',
+    photos.hero
+  )}
+      <section class="section wrap">
+        <div class="price-note">
+          <h2>Made to feel like yours</h2>
+          <p>Share the item, size, colours and any details that will help us understand your idea.</p>
+        </div>
+        ${crochetOrderForm()}
+      </section>
+      <section class="section wrap account-bookings" id="my-orders" hidden></section>
+    </main>
+    ${footer()}`;
+}
+
+function bookBraiding() {
+  return `${pageHero(
+    'Your hair, your way',
+    'Request a braiding <em>appointment.</em>',
+    'Choose a style and a date that suits you. We’ll reply to confirm your appointment details.',
+    photos.detail
+  )}
+      <section class="section wrap contact-layout">
+        <div>
+          <p class="eyebrow">A comfortable, considered appointment</p>
+          <h2>Tell us the style you <em>have in mind.</em></h2>
+          <p>Share your preferred style, date and any details that will help us prepare. Your request is not confirmed until the studio replies.</p>
+          <div class="hours">
+            <h3>✿ &nbsp; Booking notes</h3>
+            <p><span>Appointment</span><span>Request required</span></p>
+            <p><span>Style</span><span>Tell us your idea</span></p>
+            <p><span>Confirmation</span><span>We’ll contact you</span></p>
+          </div>
+          <p><a class="text-link" href="/get-in-touch">Have a question? Get in touch →</a></p>
+        </div>
+        ${braidBookingForm()}
+      </section>
+      <section class="section wrap account-bookings" id="my-bookings" hidden></section>
+    </main>
+    ${footer()}`;
+}
+
+function crochetCollection() {
+  return `${pageHero(
+    'Slow made, full of feeling',
+    'The crochet <em>collection.</em>',
+    'Browse handmade details and find inspiration for your own colours, fit and style.',
+    photos.soft
+  )}
+      <section class="section wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Made by hand</p>
+            <h2>Little details. <em>Big personality.</em></h2>
+          </div>
+          <p class="side-note">Every piece is made with<br>care and attention.</p>
+        </div>
+        ${crochetGallery()}
+        <div class="price-note">
+          <h2>Have an idea of your own?</h2>
+          <p>Tell us about the item, size and colours you have in mind.</p>
+          <a class="button" href="/order-crochet">Order crochet ↗</a>
+        </div>
+      </section>
+    </main>
+    ${footer()}`;
+}
+
+function getInTouch() {
+  return `${pageHero(
+    'We’d love to hear from you',
+    'Let’s make something <em>lovely.</em>',
+    'Choose the kind of help you need and we’ll take you to the right place.',
+    photos.pink
+  )}
+      <section class="section wrap contact-options">
+        <article>
+          <p class="eyebrow">Crochet orders</p>
+          <h3>Custom pieces and ready-made availability</h3>
+          <a class="text-link" href="/order-crochet">Ask about a crochet piece →</a>
+        </article>
+        <article>
+          <p class="eyebrow">Braiding requests</p>
+          <h3>Choose a style and preferred appointment date</h3>
+          <a class="text-link" href="/book-braiding">Request a braid appointment →</a>
+        </article>
+        <article>
+          <p class="eyebrow">Our story</p>
+          <h3>Learn more about the care behind the work</h3>
+          <a class="text-link" href="/about">Get to know Thread & Crown →</a>
+        </article>
+      </section>
+    </main>
+    ${footer()}`;
+}
+
+const pageRenderers = {
+  services,
+  gallery,
+  about,
+  contact,
+  'order-crochet': orderCrochet,
+  'book-braiding': bookBraiding,
+  'crochet-collection': crochetCollection,
+  'get-in-touch': getInTouch
+};
+document.querySelector('#app').innerHTML = (pageRenderers[page] || home)();
 document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.querySelector('.header nav').classList.toggle('open'));
 document.body.insertAdjacentHTML('beforeend',`<div class="modal-backdrop" id="account-modal" hidden><section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title"><button class="modal-close" type="button" aria-label="Close">×</button><p class="eyebrow">Thread & Crown</p><h2 id="account-title">Your little space.</h2><p class="modal-intro">Sign in or create a private account to request and manage your appointments.</p><div id="account-content"></div><p class="account-message" aria-live="polite"></p></section></div>`);
 const modal=document.querySelector('#account-modal'),accountContent=document.querySelector('#account-content'),accountMessage=document.querySelector('.account-message');let supabaseConfig=null,session=readSession(),authMode='signin';
@@ -102,7 +536,7 @@ function applyGalleryPhotos(){
  const hero=document.querySelector('.hero-image img');
  if(hero){hero.src=urls[0].photo_url;hero.alt=urls[0].alt_text||'Thread & Crown handmade work'}
  document.querySelectorAll('.feature-grid img,.inspo-grid img').forEach((img,i)=>{const photo=urls[i%urls.length];img.src=photo.photo_url;img.alt=photo.alt_text||'Thread & Crown handmade work'});
- const category=path==='/services'?'crochet':path==='/gallery'?'braids':null;
+ const category=path==='/services'||path==='/crochet-collection'?'crochet':path==='/gallery'?'braids':null;
  if(category){
   const grid=document.querySelector(category==='crochet'?'.crochet-gallery':'.braid-gallery');
   const matching=urls.filter(p=>(p.category||'crochet')===category);
