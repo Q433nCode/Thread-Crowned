@@ -62,8 +62,16 @@ create table if not exists public.studio_photos (
   storage_path text not null unique,
   photo_url text not null,
   alt_text text not null default 'Thread & Crown handmade work',
+  category text not null default 'crochet' check (category in ('crochet', 'braids')),
   created_at timestamptz not null default now()
 );
+
+alter table public.studio_photos add column if not exists category text not null default 'crochet';
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'studio_photos_category_check') then
+    alter table public.studio_photos add constraint studio_photos_category_check check (category in ('crochet', 'braids'));
+  end if;
+end $$;
 
 alter table public.studio_photos enable row level security;
 drop policy if exists "Gallery photos are public to view" on public.studio_photos;
